@@ -1,0 +1,606 @@
+/* ============================================
+   QUIZ, RIDDLES & MEMES — PREMIUM STYLESHEET
+   Save this as: style.css
+   ============================================ */
+
+/* ── GOOGLE FONTS ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;800&family=Inter:wght@300;400;500&display=swap');
+
+/* ── CSS VARIABLES (your design tokens) ────── */
+:root {
+  --purple:      #050505; 
+  --pink:        #1b15192c;
+  --blue:        #00d2ff;
+  --cyan:        #020100;
+  --green:       #22c55e;
+  --red:         #ef4444;
+  --orange:      #f97316;
+  --card-bg:     rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.10);
+  --text-dim:    rgba(255, 255, 255, 0.55);
+  --radius:      20px;
+  --transition:  0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── RESET ──────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── BODY — deep space gradient background ─── */
+body {
+  min-height: 100vh;  background: linear-gradient(135deg, #000000 0%, #111111 55%, #3b2f0b 85%, #d4af37 100%);
+  font-family: 'Inter', sans-serif;
+  color: white;
+  position: relative;
+}
+
+/* ── AMBIENT BACKGROUND BLOBS ───────────────
+
+   These are blurred glowing circles that float
+   behind everything — creates depth and life   */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  pointer-events: none;
+  animation: blobDrift 12s ease-in-out infinite;
+  z-index: 0;
+}
+
+body::before {
+  width: 600px;
+  height: 600px;
+  background: var(--blue);
+  top: -200px;
+  left: -200px;
+  animation-delay: 0s;
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: var(--cyan);
+  bottom: -150px;
+  right: -150px;
+  animation-delay: 4s;
+}
+
+@keyframes blobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(30px, -40px) scale(1.1); }
+}
+
+/* ── ALL SECTIONS — base positioning ────────── */
+#homePage,
+#quizContainer,
+#riddleContainer,
+#resultsContainer,
+#memesContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ── HIDE INACTIVE SECTIONS ─────────────────── */
+#quizContainer,
+#riddleContainer,
+#resultsContainer,
+#memesContainer {
+  display: none;
+}
+
+/* ── SECTION FADE-IN ANIMATION ──────────────
+   When JS sets display:block this class fires  */
+.section-active {
+  animation: sectionFadeIn 0.6s ease both;
+}
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   HOME PAGE
+   ══════════════════════════════════════════ */
+
+/* Animated gradient title text */
+#homePage h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  background: linear-gradient(100deg, #e0c3fc, #f9a8d4, #93c5fd, #e0c3fc);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 5s ease infinite, fadeDown 0.8s ease both;
+  margin-bottom: 16px;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtitle */
+#homePage h3 {
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-weight: 400;
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  animation: fadeDown 0.8s ease 0.15s both;
+}
+
+/* Remark box — glassmorphism pill */
+#remark {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 12px 28px;
+  margin-bottom: 48px;
+  animation: fadeDown 0.8s ease 0.3s both;
+}
+
+#remark p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  font-style: italic;
+}
+
+/* Home buttons container */
+#homeButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 360px;
+  animation: fadeUp 0.8s ease 0.45s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Home buttons — each one has a unique glow colour */
+#homeButtons button:nth-child(1) {
+  background: linear-gradient(90deg, #7b2ff7, #a855f7);
+  box-shadow: 0 8px 32px rgba(123, 47, 247, 0.35);
+}
+#homeButtons button:nth-child(1):hover {
+  box-shadow: 0 12px 48px rgba(123, 47, 247, 0.6),
+              0 0 80px rgba(123, 47, 247, 0.2);
+}
+
+#homeButtons button:nth-child(2) {
+  background: linear-gradient(90deg, #0891b2, #06b6d4);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.35);
+}
+#homeButtons button:nth-child(2):hover {
+  box-shadow: 0 12px 48px rgba(6, 182, 212, 0.6),
+              0 0 80px rgba(6, 182, 212, 0.2);
+}
+
+#homeButtons button:nth-child(3) {
+  background: linear-gradient(90deg, #db2777, #f107a3);
+  box-shadow: 0 8px 32px rgba(241, 7, 163, 0.35);
+}
+#homeButtons button:nth-child(3):hover {
+  box-shadow: 0 12px 48px rgba(241, 7, 163, 0.6),
+              0 0 80px rgba(241, 7, 163, 0.2);
+}
+
+/* ══════════════════════════════════════════
+   ALL BUTTONS — base shared style
+   ══════════════════════════════════════════ */
+button {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 32px;
+  cursor: pointer;
+  width: 100%;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition),
+              box-shadow var(--transition),
+              opacity var(--transition);
+}
+
+/* Ripple shimmer on hover for all buttons */
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.12) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+button:hover::after {
+  transform: translateX(100%);
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+button:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Submit buttons */
+#quizContainer > button:not(#nextBtn),
+#riddleContainer > button:not(#nextRiddleBtn) {
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  box-shadow: 0 8px 32px rgba(123, 47, 247, 0.3);
+  max-width: 280px;
+}
+
+/* Next buttons */
+#nextBtn,
+#nextRiddleBtn {
+  background: linear-gradient(90deg, #059669, #22c55e);
+  box-shadow: 0 8px 32px rgba(34, 197, 94, 0.3);
+  max-width: 280px;
+  margin-top: 8px;
+}
+
+/* Results buttons */
+#resultsButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 32px;
+}
+
+#resultsButtons button:nth-child(1) {
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+}
+#resultsButtons button:nth-child(2) {
+  background: linear-gradient(90deg, #0891b2, #06b6d4);
+}
+#resultsButtons button:nth-child(3) {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Home button in memes */
+#homeBtn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  width: auto;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  align-self: flex-start;
+  margin-bottom: 24px;
+}
+
+/* ══════════════════════════════════════════
+   QUIZ & RIDDLE SECTIONS
+   ══════════════════════════════════════════ */
+
+/* Question number badge */
+#questionNumber,
+#riddleNumber {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 6px 20px;
+  display: inline-block;
+}
+
+/* Progress bar track */
+#progressBar,
+#riddleProgressBar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  margin-bottom: 36px;
+  overflow: hidden;
+}
+
+/* Progress bar fill — animated gradient */
+#progressFill,
+#riddleProgressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 12px rgba(123, 47, 247, 0.6);
+}
+
+/* Question text */
+#questionText,
+#riddleText {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: white;
+  margin-bottom: 32px;
+  animation: fadeDown 0.5s ease both;
+}
+
+/* Answer input */
+#answerInput,
+#riddleInput {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px 24px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: white;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+  caret-color: #a78bfa;
+}
+
+#answerInput::placeholder,
+#riddleInput::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+/* Input glow on focus */
+#answerInput:focus,
+#riddleInput:focus {
+  border-color: rgba(123, 47, 247, 0.6);
+  background: rgba(123, 47, 247, 0.08);
+  box-shadow: 0 0 0 3px rgba(123, 47, 247, 0.15),
+              0 0 24px rgba(123, 47, 247, 0.1);
+}
+
+/* Disabled input style */
+#answerInput:disabled,
+#riddleInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Result text — correct/wrong message */
+#resultText,
+#riddleResult {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 20px;
+  min-height: 28px;
+  animation: popIn 0.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Correction text — shows correct answer */
+#correctionText,
+#riddleCorrection {
+  font-size: 0.92rem;
+  margin-top: 8px;
+  padding: 10px 20px;
+  background: rgba(103, 131, 67, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 10px;
+  min-height: 0;
+  animation: fadeUp 0.4s ease both;
+}
+
+/* ══════════════════════════════════════════
+   RESULTS SECTION
+   ══════════════════════════════════════════ */
+
+/* Score display — big and bold */
+#scoreText {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(100deg, #524242, hsl(0, 38%, 87%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+  animation: scoreReveal 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes scoreReveal {
+  from { opacity: 0; transform: scale(0.5) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Score message */
+#scoreMessage {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  line-height: 1.6;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+/* ══════════════════════════════════════════
+   MEMES SECTION
+   ══════════════════════════════════════════ */
+
+#memesContainer h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #08030f, #050405);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+#memesContainer > p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* Meme card — glassmorphism with 3D hover */
+#memeCard {
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  width: 100%;
+  max-width: 480px;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+/* 3D lift on hover */
+#memeCard:hover {
+  transform: translateY(-12px) rotateX(3deg) scale(1.02);
+  box-shadow:
+    0 32px 64px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 0 40px rgba(241, 7, 163, 0.15);
+}
+
+/* Meme image */
+#memeImage {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 16px;
+  transition: transform 0.4s ease;
+}
+
+#memeCard:hover #memeImage {
+  transform: scale(1.02);
+}
+
+/* Meme caption */
+#memeCaption {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+}
+
+/* Next meme button */
+#memesContainer > button:not(#homeBtn) {
+  background: linear-gradient(90deg, #db2777, #f107a3);
+  box-shadow: 0 8px 32px rgba(241, 7, 163, 0.3);
+  max-width: 280px;
+  margin-bottom: 16px;
+}
+
+/* Meme counter */
+#memeCounter {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════
+   HEADINGS inside quiz/riddle/results
+   ══════════════════════════════════════════ */
+#quizContainer h2,
+#riddleContainer h2,
+#resultsContainer h2:not(#scoreText) {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR — custom subtle dark scrollbar
+   ══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 999px;
+}
+
+/* ══════════════════════════════════════════
+   MOBILE RESPONSIVE
+   ══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  #homePage,
+  #quizContainer,
+  #riddleContainer,
+  #resultsContainer,
+  #memesContainer {
+    padding: 40px 16px 60px;
+  }
+
+  #homeButtons {
+    max-width: 100%;
+  }
+
+  button {
+    padding: 13px 24px;
+    font-size: 0.9rem;
+  }
+
+  #answerInput,
+  #riddleInput {
+    font-size: 0.95rem;
+  }
+}
+
+/* ══════════════════════════════════════════
+   REDUCED MOTION — respect user preferences
+   ══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

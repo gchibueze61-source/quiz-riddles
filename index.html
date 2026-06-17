@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz,Riddles & Memes</title>
+  <link rel="stylesheet" href="sty.css" />
+</head>
+<body>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="homePage">
+    <h1>Welcome to Quiz,Riddles & Memes </h1>
+    <h3>You are a genius and you must always remember this <br> All work without play makes jack a dull boy.</h3>
+    <div id="remark">
+      <p>This session not only brings you relaxation, it sharpens your brain.</p>
+    </div>
+    <div id="homeButtons">
+      <button onclick="startQuiz()">Start Quiz </button>
+      <button onclick="startRiddles()">Start Riddles </button>
+      <button onclick="startMemes()"> Explore exciting tech memes </button>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ SECTION ===== -->
+  <div id="quizContainer">
+    <p id="questionNumber">Question 1 of 5</p>
+    <div id="progressBar">
+      <div id="progressFill"></div>
+    </div>
+    <h2 id="questionText"></h2>
+    <input type="text" id="answerInput"
+           placeholder="Type your answer here..." />
+    <br><br>
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="resultText"></p>
+    <p id="correctionText"></p>
+    <button id="nextBtn"
+            onclick="nextQuestion()"
+            style="display:none">
+      Next Question →
+    </button>
+  </div>
+
+  <!-- ===== RIDDLES SECTION ===== -->
+  <div id="riddleContainer">
+    <p id="riddleNumber">Riddle 1 of 5</p>
+    <div id="riddleProgressBar">
+      <div id="riddleProgressFill"></div>
+    </div>
+    <h2 id="riddleText"></h2>
+    <input type="text" id="riddleInput"
+           placeholder="Type your answer here..." />
+    <br><br>
+    <button onclick="checkRiddle()">Submit</button>
+    <p id="riddleResult"></p>
+    <p id="riddleCorrection"></p>
+    <button id="nextRiddleBtn"
+            onclick="nextRiddle()"
+            style="display:none">
+      Next Riddle →
+    </button>
+  </div>
+
+  <!-- ===== RESULTS SECTION ===== -->
+  <div id="resultsContainer">
+    <h2 id="scoreText"></h2>
+    <p id="scoreMessage"></p>
+    <div id="resultsButtons">
+      <button onclick="tryAgain()">Try Again </button>
+      <button onclick="switchMode()">Try Other Mode </button>
+      <button onclick="goHome()">Home </button>
+    </div>
+  </div>
+
+  <!-- ===== MEMES SECTION ===== -->
+<div id="memesContainer">
+  <button onclick="goHome()" id="homeBtn"> Home</button>
+  <h2>  Tech Memes </h2>
+  <p> welcome to the world of programmeres</p>
+  <div id="memeCard">
+    <img id="memeImage" src="" alt="meme" />
+    <p id="memeCaption"></p>
+  </div>
+  <button onclick="nextMeme()">Next Meme </button>
+  <p id="memeCounter">Meme 1 of 10</p>
+</div>
+
+  <script src="JA.js"></script>
+</body>
+</html>
